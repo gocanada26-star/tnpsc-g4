@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en" data-fs="m">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B7A85"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><title>TNPSC Group 4 Question Bank</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<style>
+:root{--bg:#EDF1F5;--sf:#fff;--tx:#10253A;--mu:#566879;--ac:#0B7A85;--acf:#fff;--ac2:#DDF1F3;--bd:#D3DCE4;--gd:#B87800;--ok:#0F7A57;--okb:#DFF4EA;--no:#B83225;--nob:#FBE5E2;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0A141D;--sf:#122230;--tx:#E6EEF5;--mu:#8FA3B5;--ac:#3CC2CC;--acf:#05222A;--ac2:#12343B;--bd:#23394A;--gd:#F0B429;--ok:#4AD6A0;--okb:#0F3326;--no:#FF8A7A;--nob:#3B1B18;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0A141D;--sf:#122230;--tx:#E6EEF5;--mu:#8FA3B5;--ac:#3CC2CC;--acf:#05222A;--ac2:#12343B;--bd:#23394A;--gd:#F0B429;--ok:#4AD6A0;--okb:#0F3326;--no:#FF8A7A;--nob:#3B1B18;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html[data-fs=s]{font-size:14px}html[data-fs=m]{font-size:16px}html[data-fs=l]{font-size:18.5px}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,'Noto Sans Tamil',system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--bg)}
+.ta{font-family:'Noto Sans Tamil',Inter,sans-serif}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px}
+.mu{color:var(--mu)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.55rem .9rem;border-radius:10px;border:1px solid var(--bd);background:var(--sf);font-weight:600;font-size:.875rem;cursor:pointer;color:var(--tx)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-p{background:var(--ac);color:var(--acf);border-color:var(--ac)}
+.btn-g{border-color:transparent;background:transparent}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.chip{display:inline-flex;align-items:center;gap:.25rem;padding:.12rem .55rem;border-radius:99px;font-size:.72rem;font-weight:600;background:var(--ac2);color:var(--ac);white-space:nowrap}
+.chip.on{background:var(--ac);color:var(--acf)}
+.opt{display:flex;gap:.7rem;width:100%;text-align:left;padding:.7rem .8rem;border-radius:12px;border:1.5px solid var(--bd);background:var(--sf);color:var(--tx);cursor:pointer}
+.opt b{flex:none;width:1.6rem;height:1.6rem;border-radius:99px;display:grid;place-items:center;font-size:.75rem;background:var(--ac2);color:var(--ac)}
+.opt.sel{border-color:var(--ac);background:var(--ac2)}
+.opt.ok{border-color:var(--ok);background:var(--okb)}.opt.ok b{background:var(--ok);color:var(--bg)}
+.opt.no{border-color:var(--no);background:var(--nob)}.opt.no b{background:var(--no);color:var(--bg)}
+.inp{background:var(--sf);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:.5rem .7rem;font-size:.875rem;width:100%}
+.nav{display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;padding:.5rem 0;font-size:.68rem;font-weight:600;color:var(--mu);background:none;border:0;cursor:pointer}
+.nav.on{color:var(--ac)}
+.side{display:flex;align-items:center;gap:.7rem;width:100%;padding:.6rem .8rem;border-radius:10px;font-weight:600;font-size:.9rem;color:var(--mu);background:none;border:0;cursor:pointer;text-align:left}
+.side.on{background:var(--ac2);color:var(--ac)}
+.bar{height:6px;border-radius:9px;background:var(--bd);overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.sticky-h{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.pal{width:2.1rem;height:2.1rem;border-radius:8px;border:1.5px solid var(--bd);background:var(--sf);font-size:.75rem;font-weight:600;color:var(--tx);cursor:pointer}
+.pal.a{background:var(--ac);color:var(--acf);border-color:var(--ac)}.pal.m{border-color:var(--gd);box-shadow:inset 0 0 0 2px var(--gd)}.pal.c{outline:2px solid var(--tx)}
+@media(prefers-reduced-motion:no-preference){.fade{animation:f .18s ease-out}@keyframes f{from{opacity:.4}to{opacity:1}}}
+</style>
+</head>
+<body>
+<div id="root"><p style="padding:2rem;font-family:sans-serif">Loading question bank…</p></div>
+<script src="data.js"></script>
+<script>
+tailwind.config={};if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+const{useState,useMemo,useEffect,useRef}=React;
+const h=(t,p,...c)=>{if(p&&p.class!==undefined){p={...p,className:p.class};delete p.class}return React.createElement(t,p,...c)};
+const html=htm.bind(h);
+const LS=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const SV=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const idb=(m,k,v)=>new Promise(res=>{try{const o=indexedDB.open('tnpsc4',1);o.onupgradeneeded=()=>o.result.createObjectStore('s');o.onerror=()=>res();o.onsuccess=()=>{const st=o.result.transaction('s',m==='get'?'readonly':'readwrite').objectStore('s');const r=m==='get'?st.get(k):m==='put'?st.put(v,k):st.delete(k);r.onsuccess=()=>res(r.result);r.onerror=()=>res()}}catch(e){res()}});
+const I=({n,s=18})=>{const ic=window.lucide&&lucide.icons;const node=(ic&&n.split('|').map(x=>ic[x]).find(Boolean))||[];return React.createElement('svg',{width:s,height:s,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':true,style:{flex:'none'}},node.map((x,i)=>React.createElement(x[0],{...x[1],key:i})))};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pct=(c,n)=>n?Math.round(100*c/n):null;
+const fmt=s=>{s=Math.max(0,s);const h=s/3600|0,m=(s%3600)/60|0;return(h?h+':':'')+String(m).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+
+/* ---------- parsing ---------- */
+const TA=/[\u0B80-\u0BFF]/;
+function bi(s){s=(s==null?'':String(s)).replace(/\r/g,'').trim();if(!s)return{en:'',ta:''};if(!TA.test(s))return{en:s,ta:''};
+ const re=/\s\/\s/g;let m;while((m=re.exec(s))){const b=s.slice(0,m.index),a=s.slice(m.index+m[0].length);if(TA.test(a.slice(0,4))&&!TA.test(b))return{en:b.trim(),ta:a.trim()}}
+ return{en:'',ta:s}}
+const nk=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
+const parseKey=(k,st)=>{k=String(k||'').toUpperCase().trim();const all=k==='ALL'||/^drop/i.test(st||'');return{all,ks:k.split(/[\/,\s&]+/).filter(x=>/^[A-E]$/.test(x))}};
+const RULES=[['Indus',/indus|harappa|mohenjo|சிந்து|ஹரப்/i],['Guptas',/gupta|samudragupta|குப்த/i],['Mughals',/sultan|mughal|akbar|babur|aurangzeb|சுல்தான|முகலாய|அக்பர்|பாபர்/i],['Vedic',/vedic|buddh|jain|mahavira|வேத|பௌத்த|சமண|புத்த/i],['Cholas',/chola|pandya|chera|pallava|nayak|சோழ|பாண்டிய|சேர மன்|சேரர்|பல்லவ|நாயக்/i],
+['Thirukkural',/kural|valluvar|குறள்|வள்ளுவர்/i],['INM',/gandhi|congress|swadeshi|quit india|freedom|காந்தி|காங்கிரஸ்|சுதந்திர|வெள்ளையனே/i],['அடிப்படை உரிமை',/constitution|fundamental|amendment|article \d|அரசியலமைப்பு|அடிப்படை உரிமை|திருத்த/i],['President',/president|prime minister|parliament|governor|lok sabha|குடியரசுத் தலைவர்|பிரதமர்|ஆளுநர்|நாடாளுமன்ற|மக்களவை/i],['நீதித்துறை',/supreme court|high court|panchayat|election commission|நீதிமன்ற|பஞ்சாயத்து|தேர்தல் ஆணையம்/i],
+['Rivers',/river|mountain|soil|climate|sanctuary|monsoon|ஆறு|மலை|மண்|காலநிலை|சரணாலய/i],['Physics',/light|heat|electric|velocity|sound|magnet|ஒளி|வெப்ப|மின்|திசைவேகம்|ஒலி/i],['Chemistry',/acid|salt|alloy|fertili|chemical|அமில|காரம்|உலோகக்கலவை|உரம்/i],['Biology',/cell|plant|disease|vitamin|blood|bacteria|செல்|தாவர|நோய்|வைட்டமின்|இரத்த/i],
+['NITI',/five year|niti|bank|tax|gdp|budget|ஐந்தாண்டு|வங்கி|வரி|நிதி/i],['Simple & Compound',/simple interest|compound interest|தனிவட்டி|கூட்டு வட்டி/i],['Percentage',/percent|profit|loss|ratio|சதவீத|இலாப|நட்ட|விகித/i],['LCM',/lcm|hcf|simplif| ம\.சி\.ம|ப\.பொ\.வ/i],['Mensuration',/area|volume|perimeter|triangle|circle|பரப்பு|கனஅளவு|சுற்றளவு/i],['Time & Work',/pipe|cistern|work in|days to|குழாய்|தொட்டி/i],['Logical',/series|coding|probability|odd one|தொடர்வரிசை|நிகழ்தகவு/i],
+['பாரதியார்',/பாரதி|பாரதிதாசன்|கவிமணி|கண்ணதாசன்|bharathi/i],['சங்க இலக்கியம்',/புறநானூறு|அகநானூறு|குறுந்தொகை|நற்றிணை|பட்டினப்பாலை|சங்க/i],['பக்தி',/தேவாரம்|திருவாசகம்|திவ்ய|பிரபந்த|கலம்பகம்|உலா|பள்ளு|தூது|பரணி/i],['காப்பியங்கள்',/சிலப்பதிகாரம்|மணிமேகலை|சீவக|வளையாபதி|குண்டலகேசி|கம்பர|காப்பிய/i],['பதினெண்',/நாலடியார்|பழமொழி|இன்னா நாற்பது|இனியவை|ஆத்திசூடி|கொன்றை வேந்தன்/i],['உரைநடை',/இதழ்|உரைநடை|பத்திரிகை|மொழிப்பெயர்|தமிழ்த்தொண்டு/i],
+['எழுத்து, அசை',/அசை|சீர்|தளை|தொடை|அணி|யாப்பு/i],['வேர்ச்சொல்',/வேர்ச்சொல்|வினைமுற்று|எச்சம்|வினை/i],['இலக்கணக் குறிப்பு',/இலக்கணக் குறிப்பு|தொகை/i],['பிரித்தெழுதுதல்',/பிரித்து|சேர்த்து/i],['அகர வரிசை',/அகர வரிசை|பொருள்|ஒலி/i]];
+const TAXFB=[['General Tamil','பொதுத்தமிழ்'],['Aptitude','பொதுத் திறனறிவு'],['','General Studies']];
+let TAX=[];
+function classify(txt,subj){for(const[k,re]of RULES){if(re.test(txt)){const t=TAX.find(x=>x[1].includes(k));if(t)return t}}
+ for(const[s,k]of TAXFB){if(!s||String(subj).toLowerCase().includes(s.toLowerCase())){const t=TAX.find(x=>x[1].includes(k));if(t)return t}}return['Others','Others']}
+function normRows(rows){
+ if(!rows.length)return{qs:[],cols:0,auto:0};const km={};Object.keys(rows[0]).forEach(k=>km[nk(k)]=k);
+ const f=(r,n)=>{const k=km[nk(n)];return k==null||r[k]==null?'':r[k]};
+ const has=!!(km.syllabusunit&&km.microtopic);let auto=0;const seen={};
+ const qs=rows.map(r=>{const q=bi(f(r,'Question (EN / TA)'));if(!q.en&&!q.ta)return null;
+  const o=['A','B','C','D'].map(L=>bi(f(r,'Option '+L)));const kk=parseKey(f(r,'Correct Answer'),f(r,'Key Status'));
+  let id=f(r,'Paper ID')+'#'+f(r,'Q.No');if(seen[id])id+='~'+seen[id]++;else seen[id]=2;
+  const subj=String(f(r,'Subject'));let unit=String(f(r,'Syllabus Unit')).trim(),micro=String(f(r,'Micro Topic')).trim();
+  if(!unit||!micro){[unit,micro]=classify(q.en+' '+q.ta+' '+o.map(x=>x.en+' '+x.ta).join(' '),subj);auto++}
+  return{id,paper:String(f(r,'Paper ID')),year:+f(r,'Year')||0,pname:String(f(r,'Paper Name')),no:f(r,'Q.No'),qEn:q.en,qTa:q.ta,o,all:kk.all,ks:kk.ks,status:String(f(r,'Key Status')),marks:+f(r,'Marks')||1.5,subj,part:/general tamil/i.test(subj)?'A':'B',src:String(f(r,'Source PDF')),kpdf:String(f(r,'Final Key PDF')),unit,micro}}).filter(Boolean);
+ return{qs,cols:has?20:18,auto}}
+async function readFile(f){const n=f.name.toLowerCase();
+ if(n.endsWith('.csv')){if(!window.Papa)throw new Error('CSV parser did not load');return new Promise((res,rej)=>Papa.parse(f,{header:true,skipEmptyLines:true,encoding:'UTF-8',complete:r=>res(r.data),error:rej}))}
+ if(!window.XLSX)throw new Error('Excel reader did not load');const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});return XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''})}
+const BUILTIN=(()=>{const rows=__D.map(a=>Object.fromEntries(__H.map((k,i)=>[k,a[i]])));TAX=[];const s=new Set();rows.forEach(r=>{const k=r['Syllabus Unit']+'|'+r['Micro Topic'];if(!s.has(k)){s.add(k);TAX.push([r['Syllabus Unit'],r['Micro Topic']])}});return normRows(rows).qs})();
+const csv=rows=>'\ufeff'+rows.map(r=>r.map(c=>{c=String(c==null?'':c);return/[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(',')).join('\n');
+const qt=q=>q.qEn||q.qTa;
+const HEAD=['Paper ID','Year','Q.No','Subject','Syllabus Unit','Micro Topic','Question','Your Answer','Correct Key','Result','Marks'];
+const qrow=(q,a,r)=>[q.paper,q.year,q.no,q.subj,q.unit,q.micro,qt(q),a||'-',q.all?'ALL':q.ks.join('/'),r,r==='Correct'?q.marks:0];
+const isOk=(q,a)=>q.all||(!!a&&q.ks.includes(a));
+
+/* ---------- shared UI ---------- */
+const Tx=({v,lang})=>{const e=v.en,t=v.ta;if(lang==='en')return html`<span>${e||t}</span>`;if(lang==='ta')return html`<span class="ta">${t||e}</span>`;
+ return html`<span>${e}${e&&t?html`<span class="block ta mu mt-1">${t}</span>`:t}</span>`};
+function Controls({lang,setLang,fs,setFs,theme,setTheme}){
+ const seg=(v,cur,set,l)=>html`<button class=${'chip '+(v===cur?'on':'')} onClick=${()=>set(v)} style=${{border:0,cursor:'pointer',padding:'.3rem .6rem'}}>${l}</button>`;
+ return html`<div class="flex items-center gap-1.5 flex-wrap justify-end">
+  <div class="flex gap-1" role="group" aria-label="Language">${seg('bi',lang,setLang,'EN+TA')}${seg('ta',lang,setLang,'தமிழ்')}${seg('en',lang,setLang,'EN')}</div>
+  <div class="flex gap-1" role="group" aria-label="Font size">${seg('s',fs,setFs,'A−')}${seg('m',fs,setFs,'A')}${seg('l',fs,setFs,'A+')}</div>
+  <button class="btn btn-g" style=${{padding:'.35rem'}} aria-label="Toggle dark mode" onClick=${()=>setTheme(theme==='dark'?'light':'dark')}><${I} n=${theme==='dark'?'Sun':'Moon'}/></button></div>`}
+function QCard({q,lang,pick,chosen,reveal,bm,tg,note,setNote,idx,total}){
+ const show=reveal;
+ return html`<div class="card p-4 fade">
+  <div class="flex items-center gap-2 flex-wrap mb-3">
+   ${idx!=null&&html`<span class="font-bold">Q${idx+1}<span class="mu font-normal">/${total}</span></span>`}
+   <span class="chip">${q.year}</span><span class="chip">${q.subj}</span>
+   ${q.status&&!/^final/i.test(q.status)&&html`<span class="chip" style=${{background:'var(--nob)',color:'var(--no)'}}>${q.status}</span>`}
+   <button class="btn btn-g ml-auto" style=${{padding:'.3rem'}} aria-label="Bookmark" onClick=${()=>tg(q.id)}><${I} n="Bookmark" s=${20}/>${bm?html`<span class="sr-only">on</span>`:''}</button>
+  </div>
+  <div class="whitespace-pre-line leading-relaxed font-medium mb-3"><${Tx} v=${{en:q.qEn,ta:q.qTa}} lang=${lang}/></div>
+  <div class="grid gap-2">${q.o.map((o,i)=>{const L='ABCD'[i];const r=q.all||q.ks.includes(L);const c=chosen===L;
+   const cls=show?(r?'opt ok':c?'opt no':'opt'):c?'opt sel':'opt';
+   return html`<button key=${L} class=${cls} disabled=${!pick} style=${!pick?{cursor:'default'}:{}} onClick=${()=>pick&&pick(L)}><b>${L}</b><span class="whitespace-pre-line text-left"><${Tx} v=${o} lang=${lang}/></span></button>`})}</div>
+  ${show&&html`<div class="mt-3 text-sm p-3 rounded-lg" style=${{background:'var(--ac2)'}}><b>Answer: ${q.all?'ALL options (full marks)':q.ks.join(' / ')}</b> <span class="mu">· Key: ${q.status||'Final'} · ${q.paper}</span>
+   <div class="mu mt-1">${q.unit} › ${q.micro}</div></div>`}
+  ${setNote&&(show||!pick)&&html`<textarea class="inp mt-3" rows="2" placeholder="Your note for this question" value=${note||''} onInput=${e=>setNote(q.id,e.target.value)}/>`}
+ </div>`}
+const Stat=({l,v,s})=>html`<div class="card p-3"><div class="mu text-xs">${l}</div><div class="text-2xl font-bold">${v}</div>${s&&html`<div class="mu text-xs">${s}</div>`}</div>`;
+
+/* ---------- session (practice + exam) ---------- */
+function Session({s,lang,cp,bm,tg,notes,setNote,rec,addHist,onClose,start}){
+ const{qs,mode,title,mins,mock}=s;const exam=mode==='exam';
+ const[i,setI]=useState(0),[ans,setAns]=useState({}),[mk,setMk]=useState({}),[done,setDone]=useState(false),[left,setLeft]=useState(mins*60),[pal,setPal]=useState(false),[conf,setConf]=useState(false),[more,setMore]=useState(30);
+ const q=qs[i];
+ useEffect(()=>{if(!exam||done)return;const t=setInterval(()=>setLeft(l=>l-1),1000);return()=>clearInterval(t)},[exam,done]);
+ useEffect(()=>{if(exam&&!done&&left<=0)finish()},[left]);
+ const R=useMemo(()=>{if(!done)return null;let c=0,w=0,sk=0,pa=0,mm=0;const wrong=[],un={};
+  qs.forEach(x=>{const a=ans[x.id];const r=isOk(x,a);const u=un[x.unit]||(un[x.unit]=[0,0]);u[1]++;if(r){c++;mm+=x.marks;u[0]++;if(x.part==='A')pa+=x.marks}else{wrong.push(x);a?w++:sk++}});
+  return{c,w,sk,mm,pa,max:qs.reduce((t,x)=>t+x.marks,0),paMax:qs.filter(x=>x.part==='A').reduce((t,x)=>t+x.marks,0),wrong,un}},[done]);
+ function finish(){if(done)return;const l=[];if(exam)qs.forEach(x=>{if(ans[x.id])l.push([x,isOk(x,ans[x.id])])});if(l.length)rec(l);
+  const c=qs.filter(x=>isOk(x,ans[x.id])).length;addHist({d:Date.now(),t:title,n:qs.length,c,sc:c*1.5,mode});setDone(true);setConf(false)}
+ function pick(L){if(done)return;if(exam)setAns(a=>({...a,[q.id]:L}));else if(!ans[q.id]){setAns(a=>({...a,[q.id]:L}));rec([[q,isOk(q,L)]])}}
+ const answered=Object.keys(ans).length;
+ const hdr=html`<div class="sticky-h py-2 flex items-center gap-2 flex-wrap">
+  <button class="btn btn-g" onClick=${onClose} aria-label="Exit"><${I} n="X"/></button>
+  <div class="font-bold text-sm flex-1 min-w-0 truncate">${title}</div>
+  ${exam&&!done&&html`<span class="chip" style=${left<300?{background:'var(--nob)',color:'var(--no)'}:{}}><${I} n="Clock" s=${13}/>${fmt(left)}</span>`}
+  <${Controls} ...${cp}/></div>`;
+ if(done){const wr=R.wrong;const pOk=R.pa>=0.4*R.paMax;
+  return html`<div class="max-w-3xl mx-auto px-3 pb-24">${hdr}
+  <div class="card p-5 mt-2"><div class="mu text-sm">${title}</div><div class="text-4xl font-bold mt-1">${R.mm}<span class="mu text-lg font-medium"> / ${R.max}</span></div>
+   <div class="mt-2 flex gap-2 flex-wrap"><span class="chip">${R.c} correct</span><span class="chip" style=${{background:'var(--nob)',color:'var(--no)'}}>${R.w} wrong</span><span class="chip">${R.sk} skipped</span><span class="chip">${pct(R.c,qs.length)}% accuracy</span></div>
+   ${mock&&html`<div class="mt-4 p-3 rounded-lg" style=${{background:pOk?'var(--okb)':'var(--nob)',color:pOk?'var(--ok)':'var(--no)'}}><b>Part A (General Tamil) eligibility: ${R.pa} / ${R.paMax}</b> — minimum ${0.4*R.paMax} marks (40%). ${pOk?'Qualified. Part B will be evaluated.':'Not qualified: Part B would not be evaluated.'}</div>`}
+   <div class="mt-4 grid gap-1.5">${Object.entries(R.un).sort((a,b)=>a[0].localeCompare(b[0])).map(([u,[c,n]])=>html`<div key=${u} class="text-sm"><div class="flex justify-between gap-2"><span class="truncate">${u}</span><span class="mu">${c}/${n}</span></div><div class="bar"><i style=${{width:pct(c,n)+'%'}}/></div></div>`)}</div>
+   <div class="mt-4 flex gap-2 flex-wrap">
+    <button class="btn" onClick=${()=>cp.save('tnpsc-results.csv',[HEAD,...qs.map(x=>qrow(x,ans[x.id],isOk(x,ans[x.id])?'Correct':ans[x.id]?'Wrong':'Skipped'))])}><${I} n="Download" s=${16}/>Results CSV</button>
+    <button class="btn" disabled=${!wr.length} onClick=${()=>cp.save('tnpsc-mistakes.csv',[HEAD,...wr.map(x=>qrow(x,ans[x.id],ans[x.id]?'Wrong':'Skipped'))])}><${I} n="Download" s=${16}/>Mistakes CSV</button>
+    <button class="btn btn-p" disabled=${!wr.length} onClick=${()=>start(wr,{mode:'practice',title:'Retry mistakes'})}>Practice ${wr.length} mistakes</button></div></div>
+  <h3 class="font-bold mt-5 mb-2">Review: wrong and skipped</h3>
+  <div class="grid gap-3">${wr.slice(0,more).map(x=>html`<${QCard} key=${x.id} q=${x} lang=${lang} chosen=${ans[x.id]} reveal=${true} bm=${bm[x.id]} tg=${tg} note=${notes[x.id]} setNote=${setNote}/>`)}</div>
+  ${wr.length>more&&html`<button class="btn mt-3 w-full" onClick=${()=>setMore(m=>m+30)}>Show more (${wr.length-more})</button>`}</div>`}
+ const done_=!exam&&answered===qs.length;
+ return html`<div class="max-w-3xl mx-auto px-3 pb-28">${hdr}
+  ${exam&&html`<div class="flex items-center gap-2 mb-2"><span class="mu text-sm flex-1">${answered}/${qs.length} answered</span><button class="btn" onClick=${()=>setPal(p=>!p)}><${I} n="LayoutGrid" s=${16}/>Palette</button><button class="btn btn-p" onClick=${()=>setConf(true)}>Submit</button></div>
+   ${conf&&html`<div class="card p-3 mb-2 text-sm flex items-center gap-2 flex-wrap"><span class="flex-1">Submit now? ${qs.length-answered} unanswered.</span><button class="btn btn-p" onClick=${finish}>Yes, submit</button><button class="btn" onClick=${()=>setConf(false)}>Keep going</button></div>`}
+   ${pal&&html`<div class="card p-3 mb-2 flex flex-wrap gap-1.5 max-h-60 overflow-auto">${qs.map((x,k)=>html`<button key=${x.id} class=${'pal '+(ans[x.id]?'a ':'')+(mk[x.id]?'m ':'')+(k===i?'c':'')} onClick=${()=>{setI(k);setPal(false)}}>${k+1}</button>`)}</div>`}`}
+  <${QCard} key=${q.id} q=${q} lang=${lang} idx=${i} total=${qs.length} pick=${pick} chosen=${ans[q.id]} reveal=${!exam&&!!ans[q.id]} bm=${bm[q.id]} tg=${tg} note=${notes[q.id]} setNote=${!exam?setNote:null}/>
+  <div class="fixed left-0 right-0 bottom-0 p-3" style=${{background:'var(--bg)',paddingBottom:'calc(.75rem + env(safe-area-inset-bottom,0px))',borderTop:'1px solid var(--bd)'}}><div class="max-w-3xl mx-auto flex gap-2">
+   <button class="btn" disabled=${i===0} onClick=${()=>setI(i-1)}><${I} n="ChevronLeft"/>Prev</button>
+   ${exam&&html`<button class=${'btn '+(mk[q.id]?'btn-p':'')} onClick=${()=>setMk(m=>({...m,[q.id]:!m[q.id]}))}><${I} n="Flag" s=${16}/>Review</button>
+   <button class="btn" disabled=${!ans[q.id]} onClick=${()=>setAns(a=>{const n={...a};delete n[q.id];return n})}>Clear</button>`}
+   <span class="flex-1"/>
+   ${i<qs.length-1?html`<button class="btn btn-p" onClick=${()=>setI(i+1)}>Next<${I} n="ChevronRight"/></button>`:html`<button class="btn btn-p" onClick=${()=>exam?setConf(true):finish()}>${exam?'Submit':'Finish'}</button>`}
+  </div></div></div>`}
+
+/* ---------- tabs ---------- */
+function Home({bank,go,imp,msg,merge,setMerge,reset,prog,hist}){
+ const[drag,setDrag]=useState(false);const ref=useRef();
+ const yrs=[...new Set(bank.map(q=>q.year))].sort();const att=Object.values(prog);const c=att.reduce((t,e)=>t+e.c,0),w=att.reduce((t,e)=>t+e.w,0);
+ return html`<div class="grid gap-4">
+  <div class="card p-5" onDragOver=${e=>{e.preventDefault();setDrag(true)}} onDragLeave=${()=>setDrag(false)} onDrop=${e=>{e.preventDefault();setDrag(false);const f=e.dataTransfer.files[0];f&&imp(f)}} style=${{borderStyle:'dashed',borderWidth:2,borderColor:drag?'var(--ac)':'var(--bd)',background:drag?'var(--ac2)':'var(--sf)'}}>
+   <div class="flex items-center gap-3"><${I} n="FileSpreadsheet" s=${28}/><div><h2 class="font-bold text-lg">Import question bank</h2><p class="mu text-sm">Drop an .xlsx, .xls or .csv file here. 20-column files use their own Syllabus Unit and Micro Topic. 18-column files are sorted automatically.</p></div></div>
+   <input ref=${ref} type="file" class="hidden" accept=".xlsx,.xls,.csv" onChange=${e=>{const f=e.target.files[0];f&&imp(f);e.target.value=''}}/>
+   <div class="mt-4 flex items-center gap-3 flex-wrap"><button class="btn btn-p" onClick=${()=>ref.current.click()}><${I} n="Upload" s=${16}/>Choose file</button>
+    <label class="text-sm flex items-center gap-2"><input type="checkbox" checked=${merge} onChange=${e=>setMerge(e.target.checked)}/>Add to current bank (skip duplicates)</label>
+    <button class="btn btn-g ml-auto" onClick=${reset}>Reset to built-in bank</button></div>
+   ${msg&&html`<p class="mt-3 text-sm p-2 rounded-lg" role="status" style=${{background:msg.ok?'var(--okb)':'var(--ac2)',color:msg.ok?'var(--ok)':'var(--tx)'}}>${msg.t}</p>`}</div>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-3"><${Stat} l="Questions" v=${bank.length.toLocaleString()} s=${yrs.length?yrs[0]+'–'+yrs[yrs.length-1]:''}/><${Stat} l="Attempted" v=${c+w} s=${att.length+' unique'}/><${Stat} l="Accuracy" v=${c+w?pct(c,c+w)+'%':'–'}/><${Stat} l="Bookmarks & mistakes" v=${Object.keys(prog).filter(k=>prog[k].l===0).length}/></div>
+  <div class="grid md:grid-cols-3 gap-3">${[['topics','Practice by micro-topic','Pick topics across units and start a practice or timed set.','Layers'],['tests','Mock test (200 Q, 3 hours)','Official pattern with the Part A eligibility check.','ListChecks'],['rev','Revise mistakes','Re-test wrong and bookmarked questions.','RotateCcw']].map(([k,t,d,ic])=>html`<button key=${k} class="card p-4 text-left cursor-pointer" onClick=${()=>go(k)}><${I} n=${ic} s=${22}/><div class="font-bold mt-2">${t}</div><div class="mu text-sm">${d}</div></button>`)}</div>
+  ${hist.length>0&&html`<div class="card p-4"><h3 class="font-bold mb-2">Recent attempts</h3>${hist.slice(0,6).map((x,k)=>html`<div key=${k} class="flex justify-between text-sm py-1 border-b" style=${{borderColor:'var(--bd)'}}><span class="truncate pr-2">${x.t}</span><span class="mu whitespace-nowrap">${x.c}/${x.n} · ${new Date(x.d).toLocaleDateString()}</span></div>`)}</div>`}</div>`}
+
+function Topics({bank,prog,start}){
+ const tree=useMemo(()=>{const m=new Map();bank.forEach(q=>{let u=m.get(q.unit);if(!u)m.set(q.unit,u=new Map());let a=u.get(q.micro);if(!a)u.set(q.micro,a=[]);a.push(q)});
+  return[...m].map(([u,mm])=>({u,ms:[...mm].map(([k,qs])=>({k,qs})).sort((a,b)=>b.qs.length-a.qs.length),n:[...mm.values()].reduce((t,a)=>t+a.length,0)})).sort((a,b)=>a.u.localeCompare(b.u,'ta'))},[bank]);
+ const[open,setOpen]=useState({}),[sel,setSel]=useState({}),[mins,setMins]=useState(''),[shuf,setShuf]=useState(true);
+ const key=(u,k)=>u+'|'+k;
+ const acc=qs=>{let c=0,w=0;qs.forEach(q=>{const e=prog[q.id];if(e){c+=e.c;w+=e.w}});return pct(c,c+w)};
+ const chosen=tree.flatMap(t=>t.ms.filter(m=>sel[key(t.u,m.k)]).flatMap(m=>m.qs));const nSel=Object.values(sel).filter(Boolean).length;
+ const toggleU=t=>{const all=t.ms.every(m=>sel[key(t.u,m.k)]);setSel(s=>{const n={...s};t.ms.forEach(m=>n[key(t.u,m.k)]=!all);return n})};
+ const go=mode=>{const list=shuf?shuffle(chosen):chosen;start(list,{mode,title:nSel+' topics · '+list.length+' Q',mins:+mins||Math.max(5,Math.round(list.length*0.9))})};
+ const Badge=({a})=>a==null?null:html`<span class="chip" style=${{background:a>=70?'var(--okb)':a>=40?'var(--ac2)':'var(--nob)',color:a>=70?'var(--ok)':a>=40?'var(--tx)':'var(--no)'}}>${a}%</span>`;
+ return html`<div class="pb-44"><h2 class="font-bold text-xl mb-1">Syllabus & micro-topics</h2><p class="mu text-sm mb-3">Tick any topics, even from different units, then practice or take a timed exam on them.</p>
+  <div class="grid gap-2">${tree.map(t=>{const o=open[t.u];const allOn=t.ms.every(m=>sel[key(t.u,m.k)]);const some=t.ms.some(m=>sel[key(t.u,m.k)]);
+   return html`<div key=${t.u} class="card overflow-hidden"><div class="flex items-center gap-2 p-3">
+    <input type="checkbox" aria-label="Select unit" checked=${allOn} ref=${el=>el&&(el.indeterminate=some&&!allOn)} onChange=${()=>toggleU(t)}/>
+    <button class="flex-1 flex items-center gap-2 text-left font-semibold cursor-pointer" style=${{background:'none',border:0,color:'var(--tx)'}} onClick=${()=>setOpen(s=>({...s,[t.u]:!s[t.u]}))}><${I} n=${o?'ChevronDown':'ChevronRight'}/><span class="ta">${t.u}</span></button>
+    <${Badge} a=${acc(t.ms.flatMap(m=>m.qs))}/><span class="chip on">${t.n}</span></div>
+   ${o&&html`<div class="border-t" style=${{borderColor:'var(--bd)'}}>${t.ms.map(m=>html`<label key=${m.k} class="flex items-center gap-2 py-2.5 pl-9 pr-3 cursor-pointer text-sm" style=${{borderBottom:'1px solid var(--bd)'}}><input type="checkbox" checked=${!!sel[key(t.u,m.k)]} onChange=${()=>setSel(s=>({...s,[key(t.u,m.k)]:!s[key(t.u,m.k)]}))}/><span class="flex-1 ta">${m.k}</span><${Badge} a=${acc(m.qs)}/><span class="chip">${m.qs.length}</span></label>`)}</div>`}</div>`})}</div>
+  <div class="fixed left-0 right-0 z-20 p-3 md:left-60" style=${{bottom:'var(--navh,0px)',background:'var(--bg)',borderTop:'1px solid var(--bd)'}}><div class="max-w-4xl mx-auto">
+   <div class="flex items-center gap-3 flex-wrap mb-2 text-sm"><b>${nSel} topics · ${chosen.length} questions</b><span class="flex-1"/><label class="flex items-center gap-1">Minutes<input class="inp" style=${{width:'4.5rem'}} type="number" min="1" placeholder=${Math.max(5,Math.round(chosen.length*0.9))} value=${mins} onInput=${e=>setMins(e.target.value)}/></label><label class="flex items-center gap-1"><input type="checkbox" checked=${shuf} onChange=${e=>setShuf(e.target.checked)}/>Shuffle</label>${nSel>0&&html`<button class="btn btn-g" onClick=${()=>setSel({})}>Clear</button>`}</div>
+   <div class="flex gap-2"><button class="btn flex-1" disabled=${!chosen.length} onClick=${()=>go('practice')}><${I} n="Play" s=${16}/>Practice selected</button><button class="btn btn-p flex-1" disabled=${!chosen.length} onClick=${()=>go('exam')}><${I} n="Clock" s=${16}/>Timed exam</button></div></div></div></div>`}
+
+function Tests({bank,start}){
+ const years=[...new Set(bank.map(q=>q.year))].sort();const subs=[...new Set(bank.map(q=>q.subj))].sort();const units=[...new Set(bank.map(q=>q.unit))].sort((a,b)=>a.localeCompare(b,'ta'));
+ const[f,setF]=useState({years:[],subj:'',unit:'',micro:'',n:50}),[shuf,setShuf]=useState(true),[mins,setMins]=useState('');
+ const micros=[...new Set(bank.filter(q=>!f.unit||q.unit===f.unit).map(q=>q.micro))];
+ const pool=bank.filter(q=>(!f.years.length||f.years.includes(q.year))&&(!f.subj||q.subj===f.subj)&&(!f.unit||q.unit===f.unit)&&(!f.micro||q.micro===f.micro));
+ const n=Math.min(+f.n||0,pool.length);
+ const mock=()=>{const A=shuffle(bank.filter(q=>q.part==='A')).slice(0,100),Bp=bank.filter(q=>q.part==='B'&&!/out of syllabus/i.test(q.subj));const ap=shuffle(Bp.filter(q=>/aptitude/i.test(q.subj))).slice(0,25);const gs=shuffle(Bp.filter(q=>!/aptitude/i.test(q.subj))).slice(0,100-ap.length);
+  start([...A,...shuffle([...gs,...ap])],{mode:'exam',mock:true,mins:180,title:'Full mock test'})};
+ const go=mode=>{const l=shuf?shuffle(pool):pool;const x=l.slice(0,n);start(x,{mode,title:'Custom test · '+x.length+' Q',mins:+mins||Math.max(5,Math.round(x.length*0.9))})};
+ const sel=(v,set,opts,all)=>html`<select class="inp" value=${v} onChange=${e=>set(e.target.value)}><option value="">${all}</option>${opts.map(o=>html`<option key=${o} value=${o}>${o}</option>`)}</select>`;
+ return html`<div class="grid gap-4"><div class="card p-5"><h2 class="font-bold text-xl">Full mock test</h2><p class="mu text-sm mt-1">200 questions, 180 minutes, 1.5 marks each. Part A is 100 General Tamil questions (150 marks). You need 60 marks, which is 40%, in Part A for Part B to count. Part B is 75 General Studies and 25 Aptitude questions.</p>
+  <button class="btn btn-p mt-3" onClick=${mock}><${I} n="Play" s=${16}/>Start mock test</button></div>
+  <div class="card p-5 grid gap-3"><h2 class="font-bold text-xl">Custom test builder</h2>
+   <div><div class="text-sm font-semibold mb-1">Years</div><div class="flex flex-wrap gap-1.5">${years.map(y=>html`<button key=${y} class=${'chip '+(f.years.includes(y)?'on':'')} style=${{border:0,cursor:'pointer',padding:'.3rem .7rem'}} onClick=${()=>setF(s=>({...s,years:s.years.includes(y)?s.years.filter(z=>z!==y):[...s.years,y]}))}>${y}</button>`)}</div></div>
+   <div class="grid md:grid-cols-3 gap-2">${sel(f.subj,v=>setF(s=>({...s,subj:v})),subs,'All subjects')}${sel(f.unit,v=>setF(s=>({...s,unit:v,micro:''})),units,'All syllabus units')}${sel(f.micro,v=>setF(s=>({...s,micro:v})),micros,'All micro-topics')}</div>
+   <div class="flex items-center gap-3 flex-wrap text-sm"><label class="flex items-center gap-2">Questions<input class="inp" style=${{width:'5rem'}} type="number" min="1" value=${f.n} onInput=${e=>setF(s=>({...s,n:e.target.value}))}/></label><label class="flex items-center gap-2">Minutes<input class="inp" style=${{width:'5rem'}} type="number" min="1" placeholder=${Math.max(5,Math.round(n*0.9))} value=${mins} onInput=${e=>setMins(e.target.value)}/></label><label class="flex items-center gap-2"><input type="checkbox" checked=${shuf} onChange=${e=>setShuf(e.target.checked)}/>Shuffle</label><b class="ml-auto">${pool.length} match · ${n} selected</b></div>
+   <div class="flex gap-2"><button class="btn flex-1" disabled=${!n} onClick=${()=>go('practice')}>Practice</button><button class="btn btn-p flex-1" disabled=${!n} onClick=${()=>go('exam')}>Timed test</button></div></div></div>`}
+
+function Bank({bank,lang,bm,tg,notes,setNote}){
+ const[f,setF]=useState({y:'',s:'',u:'',q:''}),[pg,setPg]=useState(0),[rv,setRv]=useState({});
+ const list=useMemo(()=>{const q=f.q.trim().toLowerCase();return bank.filter(x=>(!f.y||x.year==f.y)&&(!f.s||x.subj===f.s)&&(!f.u||x.unit===f.u)&&(!q||(x.qEn+' '+x.qTa).toLowerCase().includes(q)))},[bank,f]);
+ const P=20,pages=Math.max(1,Math.ceil(list.length/P));const pc=Math.min(pg,pages-1);
+ const up=(k,v)=>{setF(s=>({...s,[k]:v}));setPg(0)};
+ const O=(a)=>a.map(o=>html`<option key=${o} value=${o}>${o}</option>`);
+ return html`<div><div class="sticky-h pb-2 grid md:grid-cols-4 gap-2"><div class="relative md:col-span-1"><input class="inp" placeholder="Search questions" value=${f.q} onInput=${e=>up('q',e.target.value)}/></div>
+  <select class="inp" value=${f.y} onChange=${e=>up('y',e.target.value)}><option value="">All years</option>${O([...new Set(bank.map(q=>q.year))].sort())}</select>
+  <select class="inp" value=${f.s} onChange=${e=>up('s',e.target.value)}><option value="">All subjects</option>${O([...new Set(bank.map(q=>q.subj))].sort())}</select>
+  <select class="inp" value=${f.u} onChange=${e=>up('u',e.target.value)}><option value="">All units</option>${O([...new Set(bank.map(q=>q.unit))].sort())}</select></div>
+  <p class="mu text-sm my-2">${list.length} questions · page ${pc+1} of ${pages}</p>
+  <div class="grid gap-3">${list.slice(pc*P,pc*P+P).map(q=>html`<div key=${q.id}><${QCard} q=${q} lang=${lang} reveal=${!!rv[q.id]} bm=${bm[q.id]} tg=${tg} note=${notes[q.id]} setNote=${setNote}/><button class="btn btn-g text-xs" onClick=${()=>setRv(r=>({...r,[q.id]:!r[q.id]}))}>${rv[q.id]?'Hide answer':'Show answer'}</button></div>`)}</div>
+  ${!list.length&&html`<p class="card p-6 text-center mu mt-3">No questions match these filters. Clear the search or pick another year.</p>`}
+  <div class="flex gap-2 mt-4"><button class="btn flex-1" disabled=${pc===0} onClick=${()=>{setPg(pc-1);scrollTo(0,0)}}>Previous</button><button class="btn flex-1" disabled=${pc>=pages-1} onClick=${()=>{setPg(pc+1);scrollTo(0,0)}}>Next</button></div></div>`}
+
+function Stats({bank,prog,cp}){
+ const agg=k=>{const m={};bank.forEach(q=>{const e=prog[q.id];if(!e)return;const x=k(q);const a=m[x]||(m[x]={k:x,c:0,w:0});a.c+=e.c;a.w+=e.w});return Object.values(m).map(a=>({...a,p:pct(a.c,a.c+a.w)}))};
+ const Tbl=({t,rows})=>html`<div class="card p-4"><h3 class="font-bold mb-2">${t}</h3>${rows.length?rows.map(r=>html`<div key=${r.k} class="mb-2 text-sm"><div class="flex justify-between gap-2"><span class="ta truncate">${r.k}</span><span class="mu whitespace-nowrap">${r.p}% · ${r.c}/${r.c+r.w}</span></div><div class="bar"><i style=${{width:r.p+'%'}}/></div></div>`):html`<p class="mu text-sm">No attempts yet. Answer a few questions and your breakdown appears here.</p>`}</div>`;
+ const wrong=bank.filter(q=>prog[q.id]&&prog[q.id].l===0);
+ return html`<div class="grid gap-3"><div class="flex items-center"><h2 class="font-bold text-xl flex-1">Analytics</h2><button class="btn" disabled=${!wrong.length} onClick=${()=>cp.save('tnpsc-mistakes.csv',[HEAD,...wrong.map(q=>qrow(q,'','Wrong'))])}><${I} n="Download" s=${16}/>Export mistakes</button></div>
+  <${Tbl} t="By year" rows=${agg(q=>q.year).sort((a,b)=>b.k-a.k)}/><${Tbl} t="By syllabus unit (weakest first)" rows=${agg(q=>q.unit).sort((a,b)=>a.p-b.p)}/><${Tbl} t="By micro-topic (weakest first)" rows=${agg(q=>q.micro).sort((a,b)=>a.p-b.p)}/></div>`}
+
+function Revise({bank,prog,bm,lang,tg,notes,setNote,start}){
+ const[tab,setTab]=useState('w'),[more,setMore]=useState(20),[rv,setRv]=useState({});
+ const list=tab==='w'?bank.filter(q=>prog[q.id]&&prog[q.id].l===0):bank.filter(q=>bm[q.id]);
+ return html`<div><h2 class="font-bold text-xl mb-2">Revise</h2><div class="flex gap-2 mb-3"><button class=${'chip '+(tab==='w'?'on':'')} style=${{border:0,cursor:'pointer',padding:'.4rem .8rem'}} onClick=${()=>setTab('w')}>Mistakes</button><button class=${'chip '+(tab==='b'?'on':'')} style=${{border:0,cursor:'pointer',padding:'.4rem .8rem'}} onClick=${()=>setTab('b')}>Bookmarked</button></div>
+  ${list.length?html`<div class="flex gap-2 mb-3"><button class="btn flex-1" onClick=${()=>start(shuffle(list),{mode:'practice',title:'Revision · '+list.length+' Q'})}>Practice ${list.length}</button><button class="btn btn-p flex-1" onClick=${()=>start(shuffle(list),{mode:'exam',title:'Re-test · '+list.length+' Q',mins:Math.max(5,Math.round(list.length*0.9))})}>Timed re-test</button></div>
+  <div class="grid gap-3">${list.slice(0,more).map(q=>html`<div key=${q.id}><${QCard} q=${q} lang=${lang} reveal=${!!rv[q.id]} bm=${bm[q.id]} tg=${tg} note=${notes[q.id]} setNote=${setNote}/><button class="btn btn-g text-xs" onClick=${()=>setRv(r=>({...r,[q.id]:!r[q.id]}))}>${rv[q.id]?'Hide answer':'Show answer'}</button></div>`)}</div>
+  ${list.length>more&&html`<button class="btn w-full mt-3" onClick=${()=>setMore(m=>m+20)}>Show more</button>`}`
+  :html`<p class="card p-6 text-center mu">${tab==='w'?'No mistakes yet. Wrong answers from practice and tests land here for a re-test.':'Nothing bookmarked. Tap the bookmark on any question to save it.'}</p>`}</div>`}
+
+/* ---------- app ---------- */
+function App(){
+ const[bank,setBank]=useState(BUILTIN),[view,setView]=useState('home'),[sess,setSess]=useState(null),[msg,setMsg]=useState(null),[merge,setMerge]=useState(true);
+ const[lang,setLang]=useState(()=>LS('tp_lang','bi')),[fs,setFs]=useState(()=>LS('tp_fs','m')),[theme,setTheme]=useState(()=>LS('tp_theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+ const[prog,setProg]=useState(()=>LS('tp_prog',{})),[bm,setBm]=useState(()=>LS('tp_bm',{})),[notes,setNotes]=useState(()=>LS('tp_notes',{})),[hist,setHist]=useState(()=>LS('tp_hist',[]));
+ useEffect(()=>{idb('get','bank').then(b=>{if(b&&b.length){TAX=[...new Map(b.map(q=>[q.unit+'|'+q.micro,[q.unit,q.micro]])).values()].concat(TAX);setBank(b)}})},[]);
+ useEffect(()=>{document.documentElement.dataset.theme=theme;SV('tp_theme',theme)},[theme]);
+ useEffect(()=>{document.documentElement.dataset.fs=fs;SV('tp_fs',fs)},[fs]);
+ useEffect(()=>SV('tp_lang',lang),[lang]);
+ const rec=l=>setProg(p=>{const n={...p};l.forEach(([q,ok])=>{const e=n[q.id]||{c:0,w:0};n[q.id]={c:e.c+(ok?1:0),w:e.w+(ok?0:1),l:ok?1:0}});SV('tp_prog',n);return n});
+ const tg=id=>setBm(b=>{const n={...b};n[id]?delete n[id]:n[id]=1;SV('tp_bm',n);return n});
+ const setNote=(id,t)=>setNotes(s=>{const n={...s,[id]:t};if(!t)delete n[id];SV('tp_notes',n);return n});
+ const addHist=x=>setHist(h=>{const n=[x,...h].slice(0,30);SV('tp_hist',n);return n});
+ const save=async(name,rows)=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv(rows)],{type:'text/csv'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}catch(e){setMsg({t:'Could not save the file.'})}};
+ const imp=async f=>{setMsg({t:'Reading '+f.name+'…'});try{const rows=await readFile(f);const r=normRows(rows);if(!r.qs.length)throw new Error('No questions found. Check that the column headers match the TNPSC format.');
+  let nb=r.qs,added=r.qs.length;if(merge){const have=new Set(bank.map(q=>q.id));const nw=r.qs.filter(q=>!have.has(q.id));added=nw.length;nb=bank.concat(nw)}
+  setBank(nb);idb('put','bank',nb);setMsg({ok:1,t:`Read ${r.qs.length} questions (${r.cols}-column format). ${added} added, bank now ${nb.length}.`+(r.auto?` ${r.auto} sorted into units and micro-topics automatically.`:'')})}catch(e){setMsg({t:e.message||'Import failed'})}};
+ const reset=()=>{setBank(BUILTIN);idb('del','bank');setMsg({ok:1,t:'Built-in bank restored ('+BUILTIN.length+' questions).'})};
+ const start=(qs,o)=>{if(!qs.length)return;setSess({qs,mins:30,...o,k:Date.now()});scrollTo(0,0)};
+ const cp={lang,setLang,fs,setFs,theme,setTheme,save};
+ if(sess)return html`<${Session} key=${sess.k} s=${sess} lang=${lang} cp=${cp} bm=${bm} tg=${tg} notes=${notes} setNote=${setNote} rec=${rec} addHist=${addHist} onClose=${()=>setSess(null)} start=${start}/>`;
+ const nav=[['home','Home','House|Home'],['topics','Topics','Layers'],['tests','Tests','ListChecks'],['bank','Bank','Library'],['stats','Stats','ChartColumn|BarChart3|ChartBar'],['rev','Revise','RotateCcw']];
+ const body={home:html`<${Home} bank=${bank} go=${setView} imp=${imp} msg=${msg} merge=${merge} setMerge=${setMerge} reset=${reset} prog=${prog} hist=${hist}/>`,topics:html`<${Topics} bank=${bank} prog=${prog} start=${start}/>`,tests:html`<${Tests} bank=${bank} start=${start}/>`,bank:html`<${Bank} bank=${bank} lang=${lang} bm=${bm} tg=${tg} notes=${notes} setNote=${setNote}/>`,stats:html`<${Stats} bank=${bank} prog=${prog} cp=${cp}/>`,rev:html`<${Revise} bank=${bank} prog=${prog} bm=${bm} lang=${lang} tg=${tg} notes=${notes} setNote=${setNote} start=${start}/>`}[view];
+ return html`<div class="md:flex" style=${{'--navh':window.innerWidth<768?'3.6rem':'0px'}}>
+  <aside class="hidden md:flex flex-col gap-1 w-60 p-4 fixed top-0 bottom-0 left-0" style=${{borderRight:'1px solid var(--bd)',paddingTop:'calc(1rem + env(safe-area-inset-top,0px))'}}><div class="font-bold text-lg mb-3">TNPSC Group 4<div class="mu text-xs font-normal ta">முந்தைய ஆண்டு வினா வங்கி</div></div>
+   ${nav.map(([k,l,ic])=>html`<button key=${k} class=${'side '+(view===k?'on':'')} onClick=${()=>setView(k)}><${I} n=${ic}/>${l}</button>`)}</aside>
+  <main class="flex-1 md:ml-60 min-w-0"><div class="max-w-4xl mx-auto px-3 pb-28 md:pb-10"><div class="sticky-h py-2 flex items-center gap-2"><div class="font-bold md:hidden">TNPSC Group 4</div><div class="flex-1"/><${Controls} ...${cp}/></div>${body}</div></main>
+  <nav class="md:hidden fixed left-0 right-0 bottom-0 z-30 flex" style=${{background:'var(--sf)',borderTop:'1px solid var(--bd)',paddingBottom:'env(safe-area-inset-bottom,0px)'}}>${nav.map(([k,l,ic])=>html`<button key=${k} class=${'nav '+(view===k?'on':'')} onClick=${()=>setView(k)}><${I} n=${ic} s=${20}/>${l}</button>`)}</nav></div>`}
+ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
+</script>
+</body>
+</html>
